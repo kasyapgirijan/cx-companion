@@ -25,3 +25,5 @@ Use the original report as a bounded checklist. If the user provides several pro
 ### Evidence handoff
 
 Return a row per instance with ticket, finding, module, release_sha, required property, control_ref, regression_ref, counterevidence, status and next action. Use supported only for a demonstrated correction, contradicted for a surviving issue and unknown for missing proof. If a fix commit exists but was reverted, the surviving release code takes precedence. Escalate any disagreement with scanner results to a different reviewer. Do not mark independent_review yourself.
+
+For a disputed original scanner assertion, use false-positive-review separately. Preserve unresolved evidence gaps. Never treat a later correction as proof that the original match was wrong.

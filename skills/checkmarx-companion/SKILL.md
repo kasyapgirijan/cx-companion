@@ -20,3 +20,5 @@ Process each export separately. Record project, scan ID, actual commit, branch, 
 Use the original instance identifiers within the same project and engine, then reconcile against the reported code location or package identity. Compare occurrences as well as groups. The Python group value includes mutable fields and is only a within-report grouping key. Never use it as a cross-scan identifier. Treat one-to-many mappings as separate evidence rows. Send ambiguous matches to review.
 
 Keep the original scanner severity, numeric security score, workflow state, suppression and retest presence separate. Reconcile scope changes, hidden results, unsupported analysis and changed triage states before interpreting an absence. Record contradictory evidence from the supplied release. Route a known source correction to sast-review or a resolved package change to sca-review. For ticket decisions use closure-validator.
+
+For a disputed original scanner assertion, use false-positive-review separately. Preserve unresolved evidence gaps. Never treat a later correction as proof that the original match was wrong.

@@ -19,3 +19,5 @@ If offline is requested, use only supplied files. Otherwise use the existing Atl
 For each instance include baseline_scan_id distinct from scan_id and regression_ref for the tested build. SAST requires control_ref identifying the release file and symbol. SCA requires advisory_ref, resolved_tree_ref and artifact_ref tied to the shipped build. Inspect references before relying on them. The script checks field presence and local Git history only. Never populate missing evidence with placeholder values.
 
 Reconcile expected and reviewed instances for every release. One held, missing or disputed row blocks the ticket. If two records disagree, report both. For an exception include the documented approver, expiry and exact scope. Never translate a suppressed, accepted or not-affected decision into a verified fix. Draft a Jira comment naming the reviewed release, evidence IDs, remaining gap and requested next action.
+
+For a disputed original scanner assertion, use false-positive-review separately. Preserve unresolved evidence gaps. Never treat a later correction as proof that the original match was wrong.

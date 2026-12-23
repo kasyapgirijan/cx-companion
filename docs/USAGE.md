@@ -4,6 +4,7 @@ Start with the sample below. It runs locally without Jira, Checkmarx, Claude or 
 
 | Goal | Start with | What you get |
 | --- | --- | --- |
+| Challenge a scanner match | /false-positive-review | [Advisory evidence and disposition](FALSE_POSITIVES.md) |
 | Review a spreadsheet of Jira tickets | /closure-report | PDF and Excel with missing evidence highlighted |
 | Explain a single decision | /closure-summary | Leadership summary, technical explanation and draft comment in chat |
 | Compare scanner exports | /checkmarx-companion | Triage and coverage differences |
@@ -44,7 +45,7 @@ Expect two holds and one residual issue. In Excel, open **Tickets** for the deci
 
 ## 2. Use Claude Code
 
-Follow the [installation instructions](OPERATIONS.md) to install all six folders. Updating a clone does not update copied skill folders. If Claude lists them as project skills, refresh that project's .claude/skills copies. Keep custom edits backed up. Run the examples below in the Claude Code prompt, not in PowerShell. The sample paths assume you opened Claude Code in the companion clone with the skills installed.
+Follow the [installation instructions](OPERATIONS.md) to install all seven folders. Updating a clone does not update copied skill folders. If Claude lists them as project skills, refresh that project's .claude/skills copies. Keep custom edits backed up. Run the examples below in the Claude Code prompt, not in PowerShell. The sample paths assume you opened Claude Code in the companion clone with the skills installed.
 
 ~~~text
 /closure-summary Explain DEMO-18 using examples/jira.csv and examples/comparison.json. Give me the recorded reason, remaining evidence, security recommendation and a Jira draft. Use local files only.

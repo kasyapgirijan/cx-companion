@@ -7,7 +7,7 @@ import unittest
 class Skills(unittest.TestCase):
     def test_metadata(self):
         root = Path('skills')
-        names = {'closure-report','closure-summary','closure-validator','sast-review','sca-review','checkmarx-companion'}
+        names = {'false-positive-review','closure-report','closure-summary','closure-validator','sast-review','sca-review','checkmarx-companion'}
         self.assertEqual({p.parent.name for p in root.glob('*/SKILL.md')}, names)
         for name in names:
             with self.subTest(skill=name):

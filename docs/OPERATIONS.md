@@ -14,7 +14,7 @@ Get-ChildItem -Directory ./skills | ForEach-Object {
 }
 ```
 
-For a project installation use the target project's .claude/skills directory as the destination. On Linux or macOS, from the companion root use `mkdir -p ~/.claude/skills` followed by `cp -R skills/* ~/.claude/skills/`. Open a fresh Claude Code session at the application checkout. Verify that all six names appear in the skill list. If a skill remains user-only, inspect the active project copy for old frontmatter. Other installed skills can coexist. Cloudflare is optional.
+For a project installation use the target project's .claude/skills directory as the destination. On Linux or macOS, from the companion root use `mkdir -p ~/.claude/skills` followed by `cp -R skills/* ~/.claude/skills/`. Open a fresh Claude Code session at the application checkout. Verify that all seven names appear in the skill list. If a skill remains user-only, inspect the active project copy for old frontmatter. Other installed skills can coexist. Cloudflare is optional.
 
 ## Choose the evidence path
 

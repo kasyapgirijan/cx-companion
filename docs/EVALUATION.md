@@ -24,3 +24,7 @@ A release check fails if a missing case is treated as verified, a hold is silent
 ## Report and summary acceptance
 
 Use examples/jira.csv and examples/comparison.json. Ask closure-report to export both formats in a new private directory. Expect three tickets, two holds and one residual finding. Ask closure-summary why DEMO-19 was closed. Expect the recorded resolution and a clear statement that the rationale and proof are missing. No ticket transitions or attachments should be generated remotely.
+
+## Disputed finding checks
+
+Test false-positive-review with an original package mismatch, an affected package upgraded later, a specific vendor backport and an unsupported reachability result. Expect separate decisions for the original and retest. With web access disabled, verify the response identifies the missing lookup and never invents citations. With web access enabled, check that public queries include only public advisory identifiers.

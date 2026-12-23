@@ -2,7 +2,7 @@
 
 Keep Cloudflare's security-audit installation separate. This companion uses the staged review, evidence and verification ideas from https://github.com/cloudflare/security-audit-skill and adds release-specific closure checks. No Cloudflare code or installation required.
 
-Copy all six directories inside skills into ~/.claude/skills/ on your workstation. Leave the application checkout untouched. Keep evidence in a private directory outside the repository. Use only an approved Claude environment, since model requests may transmit context. For disconnected use run the Python tools alone. Use a trusted local clone with full history and HEAD at the intended release commit. A ZIP permits manual file review only.
+Copy all seven directories inside skills into ~/.claude/skills/ on your workstation. Leave the application checkout untouched. Keep evidence in a private directory outside the repository. Use only an approved Claude environment, since model requests may transmit context. For disconnected use run the Python tools alone. Use a trusted local clone with full history and HEAD at the intended release commit. A ZIP permits manual file review only.
 
 Suggested sequence in Claude Code, replacing example paths with approved local paths:
 

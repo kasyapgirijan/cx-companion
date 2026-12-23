@@ -30,3 +30,5 @@ Use one record per reported advisory, package, resolved path, platform and relea
 3. Match the inventory to the release build or artifact digest. Separate build, test and production scopes. Absence from an incomplete SBOM or a filtered dependency list is inconclusive. Explain how coverage was established before treating removal as a correction.
 4. Record Checkmarx reachability exactly as exported. Not Detected, Not Supported, Pending Analysis and Calculation Failed are distinct. None proves a fix. Treat VEX as a product-specific assertion requiring issuer, product/version binding, justification, date and review. A not-affected decision or risk acceptance belongs in exception review.
 5. Return the evidence row with advisory_ref, resolved_tree_ref, artifact_ref, before and after versions, directness, parent, reachability, status and next action. Preserve license issues separately. Never mark a package clear solely because it was classified as development-only.
+
+For a disputed original scanner assertion, use false-positive-review separately. Preserve unresolved evidence gaps. Never treat a later correction as proof that the original match was wrong.
