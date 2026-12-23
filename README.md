@@ -1,4 +1,7 @@
 # Checkmarx companion
+
+**[Start here — first report and everyday workflows](docs/USAGE.md)**
+
 - [Generate PDF and Excel reports or a detailed ticket summary](skills/closure-report/REPORTING.md)
 - [Synthetic Jira dump](examples/jira.csv) and [paired evidence](examples/comparison.json)
 
