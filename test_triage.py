@@ -31,3 +31,22 @@ class Tests(unittest.TestCase):
     def test_invalid(self):
         for flag in ('--sca','--sarif'):
             self.run_report(flag,'bad',2)
+
+    def test_security_score_precedence(self):
+        for score, label, expected in [('9.2','low','critical'),('7.0',None,'high'),
+                                        ('3.0','high','high'),('4.0',None,'medium')]:
+            props = {'security-severity':score}
+            if label:
+                props['severity'] = label
+            driver = dict(name='Demo',rules=[dict(id='r',properties=props)])
+            run = dict(tool=dict(driver=driver),results=[dict(ruleId='r',level='warning')])
+            data = json.dumps(dict(version='2.1.0',runs=[run]))
+            row = self.run_report('--sarif',data,int(expected!='medium'))['groups'][0]
+            self.assertEqual(row['severity'],expected)
+            self.assertEqual(row['reported_level'],'warning')
+
+    def test_bad_score(self):
+        for score in [True,11,-1,'NaN']:
+            item = dict(ruleId='r',level='warning',properties={'security-severity':score})
+            run = dict(tool=dict(driver=dict(name='Demo')),results=[item])
+            self.run_report('--sarif',json.dumps(dict(version='2.1.0',runs=[run])),2)

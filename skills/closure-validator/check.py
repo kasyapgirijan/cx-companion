@@ -18,10 +18,17 @@ def git(repo, *args):
 def assess(repo, case):
     reasons = []
     target = git(repo,'rev-parse','--verify','HEAD^{commit}')
-    for field in ('ticket','finding','project','branch','scan_id','baseline_ref',
-                  'fix_ref','retest_ref','review_ref'):
+    required = ('ticket','finding','project','branch','scan_id','baseline_ref',
+                  'fix_ref','retest_ref','review_ref','baseline_scan_id','regression_ref')
+    if case.get('engine') == 'SAST':
+        required += ('control_ref',)
+    elif case.get('engine') == 'SCA':
+        required += ('resolved_tree_ref','artifact_ref','advisory_ref')
+    for field in required:
         if not isinstance(case.get(field),str) or not case[field].strip():
             reasons.append('Missing '+field)
+    if str(case.get('baseline_scan_id')).strip().casefold() == str(case.get('scan_id')).strip().casefold():
+        reasons.append('Baseline and retest need distinct scan IDs')
     if case.get('engine') not in ('SAST','SCA'):
         reasons.append('Unknown engine')
     if case.get('release_sha') != target or case.get('scan_sha') != target:
@@ -49,6 +56,7 @@ def assess(repo, case):
     if result in ('present','partial','suppressed','exception','false_positive'):
         verdict = 'HOLD_' + result.upper()
     return dict(ticket=case.get('ticket'),finding=case.get('finding'),head=target,
+                engine=case.get('engine'), branch=case.get('branch'),
                 verdict=verdict,reasons=reasons)
 
 

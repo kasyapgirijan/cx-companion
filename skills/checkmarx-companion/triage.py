@@ -27,18 +27,28 @@ def sarif(doc):
         for item in run['results']:
             rid = item.get('ruleId') or driver['rules'][item['ruleIndex']]['id']
             props = {**rules.get(rid,{}).get('properties',{}), **item.get('properties',{})}
-            level = severity(props.get('severity',item.get('level')))
-            if level == 'unknown' and 'security-severity' in props:
-                score = float(props['security-severity'])
-                if 0 <= score <= 10:
-                    level = ('critical' if score >= 9 else 'high' if score >= 7 else
-                             'medium' if score >= 4 else 'low' if score else 'info')
+            level = severity(props.get('severity'))
+            if 'security-severity' in props:
+                raw = props['security-severity']
+                if isinstance(raw, bool):
+                    raise ValueError('Invalid security score')
+                score = float(raw)
+                if not 0 <= score <= 10:
+                    raise ValueError('Invalid security score')
+                numeric = ('critical' if score >= 9 else 'high' if score >= 7 else
+                           'medium' if score >= 4 else 'low' if score else 'info')
+                if level == 'unknown' or LEVELS.index(numeric) < LEVELS.index(level):
+                    level = numeric
+            elif 'severity' not in props:
+                level = severity(item.get('level'))
             locations = []
             for loc in item.get('locations',[]):
                 ph = loc.get('physicalLocation',{})
                 locations.append([ph.get('artifactLocation',{}).get('uri',''),
                                   ph.get('region',{}).get('startLine',0)])
             yield dict(engine=driver['name'], rule=rid, severity=level,
+                       reported_severity=props.get('severity'), security_score=props.get('security-severity'),
+                       reported_level=item.get('level'),
                        locations=locations, fingerprint=item.get('partialFingerprints',{}),
                        baseline=item.get('baselineState','unknown'),
                        suppression=bool(item.get('suppressions')), occurrences=1)

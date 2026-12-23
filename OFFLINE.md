@@ -22,3 +22,7 @@ Set flags only after inspecting the original evidence. Verify the project and ti
 The script verifies local HEAD and ancestry and checks analyst-supplied fields. It cannot authenticate exports, verify the remote branch tip, detect a revert by ancestry, read Jira automatically or establish the truth of attestations. It returns JSON with exit 0 for rows ready for human review, 1 for holds and 2 for input errors. Reconcile every original instance before recommending closure. A row cannot approve a whole ticket.
 
 Run python3 -m unittest -v in the extracted folder. The closure test creates a temporary Git repository.
+
+## Migrating existing case files
+
+Keep the original V3 fields. Add baseline_scan_id (different from the retest scan_id) and regression_ref to every row. Add control_ref for SAST, for example a release file and symbol with a line range. Add advisory_ref, resolved_tree_ref and artifact_ref for SCA, for example the advisory revision, dependency report row and build inventory digest. The example shows the union of fields. Leave irrelevant fields empty. Missing required evidence produces HOLD. The checker does not authenticate the references or infer them from reports.

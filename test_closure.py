@@ -19,8 +19,15 @@ class Closure(unittest.TestCase):
         check = lambda c: module['assess'](repo,c)['verdict']
         self.assertEqual(check(case),'HOLD')
         case.update({k:True if v is False else 'evidence' for k,v in case.items() if not v})
-        case.update(scan_sha=sha,fix_sha=sha,release_sha=sha,result='absent')
+        case.update(baseline_scan_id="original",scan_sha=sha,fix_sha=sha,release_sha=sha,result='absent')
         self.assertEqual(check(case),'READY_FOR_HUMAN_REVIEW')
+        sast = dict(case,engine='SAST',resolved_tree_ref='',artifact_ref='',advisory_ref='')
+        self.assertEqual(check(sast),'READY_FOR_HUMAN_REVIEW')
+        self.assertEqual(check(dict(sast,control_ref='')),'HOLD')
+        for key in ['resolved_tree_ref','artifact_ref','advisory_ref','regression_ref','baseline_scan_id']:
+            with self.subTest(missing=key):
+                self.assertEqual(check(dict(case,**{key:' '})),'HOLD')
+        self.assertEqual(check(dict(case,scan_id=' Original ')),'HOLD')
         for k,v in [('scan_sha','bad'),('scan_branch','other'),('fix_sha','--help'),
                     ('scope_equivalent',False),('resolved_tree_clear',False),
                     ('independent_review','true'),('result','suppressed'),('result','partial')]:

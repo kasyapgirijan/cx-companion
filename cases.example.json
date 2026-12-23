@@ -1,9 +1,32 @@
-[{
-  "ticket":"DEMO-1", "finding":"example-01", "project":"demo", "engine":"SCA",
-  "branch":"release/1", "scan_branch":"release/1", "scan_id":"",
-  "release_sha":"", "fix_sha":"", "scan_sha":"",
-  "baseline_ref":"", "fix_ref":"", "retest_ref":"", "review_ref":"",
-  "mapping_verified":false, "scope_equivalent":false, "scan_complete":false,
-  "fix_still_present":false, "regression_passed":false, "independent_review":false,
-  "resolved_tree_clear":false, "result":"unknown"
-}]
+[
+  {
+    "ticket": "DEMO-1",
+    "finding": "example-01",
+    "project": "demo",
+    "engine": "SCA",
+    "branch": "release/1",
+    "scan_branch": "release/1",
+    "scan_id": "",
+    "release_sha": "",
+    "fix_sha": "",
+    "scan_sha": "",
+    "baseline_ref": "",
+    "fix_ref": "",
+    "retest_ref": "",
+    "review_ref": "",
+    "mapping_verified": false,
+    "scope_equivalent": false,
+    "scan_complete": false,
+    "fix_still_present": false,
+    "regression_passed": false,
+    "independent_review": false,
+    "resolved_tree_clear": false,
+    "result": "unknown",
+    "baseline_scan_id": "",
+    "regression_ref": "",
+    "control_ref": "",
+    "resolved_tree_ref": "",
+    "artifact_ref": "",
+    "advisory_ref": ""
+  }
+]
