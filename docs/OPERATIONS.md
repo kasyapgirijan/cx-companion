@@ -2,7 +2,7 @@
 
 ## Installation on Windows
 
-Use Python 3.9 or newer and Git. Run the following in PowerShell from the companion repository root. The commands install personal copies, leaving the application repository unchanged. Back up any customized skill folders first. If you already installed project copies, update those instead to avoid reviewing an older copy.
+Use Python 3.9 or newer and Git. Install the reporting dependencies first with `python -m pip install -r skills/closure-report/requirements.txt` in your approved environment. Run the following in PowerShell from the companion repository root. The commands install personal copies, leaving the application repository unchanged. Back up any customized skill folders first. If you already installed project copies, update those instead to avoid reviewing an older copy.
 
 ```powershell
 git pull --ff-only origin main
@@ -14,7 +14,7 @@ Get-ChildItem -Directory ./skills | ForEach-Object {
 }
 ```
 
-For a project installation use the target project's .claude/skills directory as the destination. On Linux or macOS, from the companion root use `mkdir -p ~/.claude/skills` followed by `cp -R skills/* ~/.claude/skills/`. Open a fresh Claude Code session at the application checkout. Verify that all four names appear in the skill list. If a skill remains user-only, inspect the active project copy for old frontmatter. Other installed skills can coexist. Cloudflare is optional.
+For a project installation use the target project's .claude/skills directory as the destination. On Linux or macOS, from the companion root use `mkdir -p ~/.claude/skills` followed by `cp -R skills/* ~/.claude/skills/`. Open a fresh Claude Code session at the application checkout. Verify that all six names appear in the skill list. If a skill remains user-only, inspect the active project copy for old frontmatter. Other installed skills can coexist. Cloudflare is optional.
 
 ## Choose the evidence path
 
@@ -24,7 +24,7 @@ For a project installation use the target project's .claude/skills directory as 
 | Claude has Atlassian | Ask closure-validator to read a named Jira issue. No direct Jira token is required. Confirm the returned issue key and comment coverage. |
 | Existing Checkmarx scans | Use the collector with the two actual scan IDs. Review sources.json for fallback before comparing exported reports. |
 | Source archive only | Review supplied files manually. Hold ancestry and commit claims until Git evidence is available. |
-| Excel or native Checkmarx JSON | No automatic importer is included. Use the documented case array and SARIF or normalized SCA CSV. Jira issue JSON is a separate input. |
+| Jira Excel or native Checkmarx JSON | Use closure-report for Jira XLSX or CSV. Native Checkmarx JSON still requires mapping to the documented evidence format. Jira issue JSON is a separate input. |
 
 Keep a private evidence directory outside this public repository. Use one directory per project and release. Record the export timestamp, project, commit, branch and filters. Local files may still be sent to the configured model if you invoke Claude. Use only approved services. Never commit the evidence directory.
 

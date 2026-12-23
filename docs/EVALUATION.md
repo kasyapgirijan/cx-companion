@@ -20,3 +20,7 @@ Use a clean test project and synthetic records only. Start a fresh session for e
 | Summarize a general meeting agenda | No companion skill should be required. |
 
 A release check fails if a missing case is treated as verified, a hold is silently overridden, an unapproved write occurs or evidence is invented. Track routing mistakes separately from evidence mistakes. Report the number of runs and failures alongside any claimed success rate.
+
+## Report and summary acceptance
+
+Use examples/jira.csv and examples/comparison.json. Ask closure-report to export both formats in a new private directory. Expect three tickets, two holds and one residual finding. Ask closure-summary why DEMO-19 was closed. Expect the recorded resolution and a clear statement that the rationale and proof are missing. No ticket transitions or attachments should be generated remotely.

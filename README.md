@@ -1,4 +1,7 @@
 # Checkmarx companion
+- [Generate PDF and Excel reports or a detailed ticket summary](skills/closure-report/REPORTING.md)
+- [Synthetic Jira dump](examples/jira.csv) and [paired evidence](examples/comparison.json)
+
 
 ## Documentation
 
@@ -12,13 +15,13 @@
 See [hybrid setup](HYBRID.md) for Atlassian, Checkmarx CLI and file modes.
 
 
-Start with [offline closure review](OFFLINE.md) for the four skills and read-only workflow.
+Start with [offline closure review](OFFLINE.md) for the six skills and read-only workflow.
 
-Four Claude Code skills and Python 3.9+ offline report processor. No scanner, tenant access or third-party Python packages required. The Python process runs locally. Claude may receive report data, so use only approved environments.
+Six Claude Code skills and Python 3.9+ offline report processor. Core triage and Git checks use the standard library. For reporting and the full test suite, run `python -m pip install -r skills/closure-report/requirements.txt`. The Python process runs locally. Claude may receive report data, so use only approved environments.
 
 ## Install from this repository
 
-Copy skills/checkmarx-companion into the target project's .claude/skills/ directory. Invoke in Claude Code with:
+Copy the six subdirectories of skills into the target project's .claude/skills/ directory. Invoke in Claude Code with:
 
     /checkmarx-companion Review scan.sarif and dependencies.csv for release readiness and draft Jira items.
 

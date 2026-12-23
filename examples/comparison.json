@@ -1,0 +1,82 @@
+[
+  {
+    "ticket": "DEMO-17",
+    "engine": "SAST",
+    "project": "Example",
+    "finding": "F-17",
+    "branch": "release/1.4",
+    "release": "1.4",
+    "before": {
+      "ticket": "DEMO-17",
+      "engine": "SAST",
+      "project": "Example",
+      "finding": "F-17",
+      "branch": "release/1.4",
+      "release": "1.4",
+      "scan_id": "sample-A",
+      "observed": "Role check missing in the original test."
+    },
+    "after": {
+      "ticket": "DEMO-17",
+      "engine": "SAST",
+      "project": "Example",
+      "finding": "F-17",
+      "branch": "release/1.4",
+      "release": "1.4",
+      "scan_id": "sample-B",
+      "observed": "Recorded test denies the restricted role and allows the authorized role."
+    },
+    "baseline_scan_id": "sample-A",
+    "scan_id": "sample-B",
+    "scope_equivalent": true,
+    "mapping_verified": true,
+    "scan_complete": true,
+    "scan_branch": "release/1.4",
+    "expected": "Only authorized roles can view the report.",
+    "result": "absent",
+    "proof_ref": "Synthetic record 17",
+    "fix_ref": "Example change 17",
+    "baseline_ref": "Example A row 17",
+    "retest_ref": "Example B row 17"
+  },
+  {
+    "ticket": "DEMO-18",
+    "engine": "SCA",
+    "project": "Example",
+    "finding": "F-18",
+    "branch": "release/1.4",
+    "release": "1.4",
+    "before": {
+      "ticket": "DEMO-18",
+      "engine": "SCA",
+      "project": "Example",
+      "finding": "F-18",
+      "branch": "release/1.4",
+      "release": "1.4",
+      "scan_id": "sample-A",
+      "observed": "Two installed copies at version 1.0."
+    },
+    "after": {
+      "ticket": "DEMO-18",
+      "engine": "SCA",
+      "project": "Example",
+      "finding": "F-18",
+      "branch": "release/1.4",
+      "release": "1.4",
+      "scan_id": "sample-B",
+      "observed": "Direct copy at 1.1. A second deployed path still resolves to 1.0."
+    },
+    "baseline_scan_id": "sample-A",
+    "scan_id": "sample-B",
+    "scope_equivalent": true,
+    "mapping_verified": true,
+    "scan_complete": true,
+    "scan_branch": "release/1.4",
+    "expected": "Both deployed copies should resolve to 1.1.",
+    "result": "partial",
+    "proof_ref": "Synthetic record 18",
+    "fix_ref": "Example change 18",
+    "baseline_ref": "Example A row 18",
+    "retest_ref": "Example B row 18"
+  }
+]

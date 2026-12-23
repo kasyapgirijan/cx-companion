@@ -3,3 +3,6 @@ __pycache__/
 *.csv
 review.json
 .env
+
+*.xlsx
+review.pdf

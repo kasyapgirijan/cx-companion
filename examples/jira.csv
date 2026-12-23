@@ -1,0 +1,4 @@
+Issue key,Summary,Status,Resolution,Resolution Date,Severity,Fix versions,Security Status - Next Version,Closure reason
+DEMO-17,Role check for a restricted report,Closed,Fixed,2026-12-20,Sev-2,1.4,Review pending,The team recorded a server-side role check and a passing regression test.
+DEMO-18,Reported library version in the billing module,Resolved,Fixed,2026-12-21,Sev-1,1.4,Review pending,The direct dependency was upgraded.
+DEMO-19,Review of a logging correction,Closed,Fixed,2026-12-21,Sev-3,1.4,Pending,
